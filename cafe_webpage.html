@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kedai Carang</title>
+    <style>
+        body {
+            font-family: 'Times New Roman', serif;
+            background-color: #f4e4bc; /* Warna krem tradisional */
+            color: #5d4e37; /* Coklat gelap */
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background: black; /* Background hitam */
+            color: white; /* Teks putih */
+            text-align: center;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .search-bar {
+            text-align: center;
+            margin: 20px 0;
+        }
+        #search {
+            padding: 10px;
+            width: 300px;
+            border: 2px solid #8b4513;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        .signature {
+            text-align: center;
+            margin: 10px 0;
+            font-size: 14px;
+            color: #8b4513;
+            font-style: italic;
+        }
+        .slider {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+        .slides {
+            display: flex;
+            width: 300%; /* 3 slide */
+            transition: transform 0.5s ease;
+        }
+        .slide {
+            width: 33.3333%;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+        }
+        .slide:nth-child(1) { background-image: url('https://source.unsplash.com/featured/?nasi-goreng'); }
+        .slide:nth-child(2) { background-image: url('https://source.unsplash.com/featured/?bakmi-goreng'); }
+        .slide:nth-child(3) { background-image: url('https://source.unsplash.com/featured/?wedang-sendang'); }
+        .nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0,0,0,0.5);
+            color: white;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+            font-size: 18px;
+        }
+        .prev { left: 10px; }
+        .next { right: 10px; }
+        .indicators {
+            text-align: center;
+            margin-top: 10px;
+        }
+        .indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background: #ccc;
+            border-radius: 50%;
+            margin: 0 5px;
+            cursor: pointer;
+        }
+        .indicator.active { background: #8b4513; }
+        .category-filter {
+            text-align: center;
+            margin: 20px 0;
+        }
+        .category-btn {
+            background: #8b4513;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 0 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+        .category-btn:hover, .category-btn.active {
+            background: #a0522d;
+        }
+        .menu-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .menu-item {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .menu-item img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+        .menu-item.hidden { display: none; }
+        .contact-info {
+            text-align: center;
+            margin: 40px 0;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            color: black;
+        }
+        .contact-info h2 { color: black; }
+        .contact-info p { margin: 10px 0; }
+        .contact-info a { color: black; text-decoration: none; }
+        .contact-info a:hover { text-decoration: underline; }
+        .decor-top, .decor-bottom {
+            width: 100%;
+            height: 60px;
+            background-image: url('https://i.imgur.com/0Z8FQ2f.png');
+            background-repeat: repeat-x;
+            background-size: contain;
+            opacity: 0.5;
+            margin: 20px 0;
+        }
+
+        footer { text-align: center; padding: 20px; background: #8b4513; color: white; margin-top: 40px; }
+        @media (max-width: 600px) {
+            .slides { width: 300%; }
+            .slide { width: 100%; }
+        }
+        h1 {
+        font-family: 'Papyrus', cursive;
+        letter-spacing: 2px;
+    }
+</style>
+</head>
+<body>
+    <header>
+        <h1>Kedai Carang</h1>
+        <p>Selamat datang di kedai kami, tempat cita rasa klasik bertemu.</p>
+    </header>
+
+    <!-- Decorative top divider -->
+    <div class="decor-top"></div>
+    
+    <div class="container">
+        <div class="search-bar">
+            <input type="text" id="search" placeholder="Cari makanan atau minuman...">
+        </div>
+        <div class="signature">Signature Menu Kedai Carang</div>
+        
+        <div class="slider">
+            <div class="slides" id="slides">
+                <div class="slide">Nasi Goreng Carang</div>
+                <div class="slide">Bakmi Goreng Carang</div>
+                <div class="slide">Wedang Sendang Carang</div>
+            </div>
+            <button class="nav-btn prev" id="prevBtn">&#10094;</button>
+            <button class="nav-btn next" id="nextBtn">&#10095;</button>
+        </div>
+        <div class="indicators">
+            <span class="indicator active" data-index="0"></span>
+            <span class="indicator" data-index="1"></span>
+            <span class="indicator" data-index="2"></span>
+        </div>
+        
+        <div class="category-filter">
+            <button class="category-btn active" data-category="all">Semua</button>
+            <button class="category-btn" data-category="makanan">Makanan</button>
+            <button class="category-btn" data-category="minuman">Minuman</button>
+        </div>
+        
+        <div class="menu-list" id="menu-list">
+            <!-- Menu Makanan Lama -->
+            <div class="menu-item" data-category="makanan">
+                <img src="https://source.unsplash.com/featured/?nasi-goreng-carang" alt="Nasi Goreng Carang">
+                <h3>Nasi Goreng Carang</h3>
+                <p>Rp 18.000</p>
+            </div>
+            <div class="menu-item" data-category="makanan">
+                <img src="https://source.unsplash.com/featured/?bakmi-goreng-carang" alt="Bakmi Goreng Carang">
+                <h3>Bakmi Goreng Carang</h3>
+                <p>Rp 18.000</p>
+            </div>
+            <div class="menu-item" data-category="makanan">
+                <img src="https://source.unsplash.com/featured/?bakmi-godhog-carang" alt="Bakmi Godhog Carang">
+                <h3>Bakmi Godhog Carang</h3>
+                <p>Rp 18.000</p>
+            </div>
+            <!-- Menu Makanan Baru -->
+            <div class="menu-item" data-category="makanan">
+                <img src="https://source.unsplash.com/featured/?nasi-goreng-biasa" alt="Nasi Goreng Biasa">
+                <h3>Nasi Goreng Biasa</h3>
+                <p>Rp 14.000</p>
+            </div>
+            <div class="menu-item" data-category="makanan">
+                <img src="https://source.unsplash.com/featured/?nasi-godhog-biasa" alt="Nasi Godhog Biasa">
+                <h3>Nasi Godhog Biasa</h3>
+                <p>Rp 15.000</p>
+            </div>
+            <div class="menu-item" data-category="makanan">
+                <img src="https://source.unsplash.com/featured/?mie-godhog-biasa" alt="Mie Godhog Biasa">
+                <h3>Mie Godhog Biasa</h3>
+                <p>Rp 16.000</p>
+            </div>
+            <div class="menu-item" data-category="makanan">
+                <img src="https://source.unsplash.com/featured/?mie-goreng-biasa" alt="Mie Goreng Biasa">
+                <h3>Mie Goreng Biasa</h3>
+                <p>Rp 15.000</p>
+            </div>
+            <div class="menu-item" data-category="makanan">
+                <img src="https://source.unsplash.com/featured/?magelangan" alt="Magelangan">
+                <h3>Magelangan</h3>
+                <p>Rp 15.000</p>
+            </div>
+            <div class="menu-item" data-category="makanan">
+                <img src="https://source.unsplash.com/featured/?ayam-goreng-carang" alt="Ayam Goreng Carang">
+                <h3>Ayam Goreng Carang</h3>
+                <p>Rp 20.000</p>
+            </div>
+            <!-- Menu Minuman Baru -->
+            <div class="menu-item" data-category="minuman">
+                <img src="https://source.unsplash.com/featured/?orange-juice" alt="Jeruk">
+                <h3>Jeruk</h3>
+                <p>Hot: Rp 5.000 | Ice: Rp 6.000</p>
+            </div>
+            <div class="menu-item" data-category="minuman">
+                <img src="https://source.unsplash.com/featured/?lemon-tea" alt="Lemon Tea">
+                <h3>Lemon Tea</h3>
+                <p>Hot: Rp 7.000 | Ice: Rp 8.000</p>
+            </div>
+            <div class="menu-item" data-category="minuman">
+                <img src="https://source.unsplash.com/featured/?tea" alt="Teh">
+                <h3>Teh</h3>
+                <p>Hot: Rp 5.000 | Ice: Rp 6.000</p>
+            </div>
+            <div class="menu-item" data-category="minuman">
+                <img src="https://source.unsplash.com/featured/?ginger-tea" alt="Teh Jahe">
+                <h3>Teh Jahe</h3>
+                <p>Hot: Rp 7.000 | Ice: Rp 8.000</p>
+            </div>
+            <div class="menu-item" data-category="minuman">
+                <img src="https://source.unsplash.com/featured/?pulled-tea" alt="Teh Tarik">
+                <h3>Teh Tarik</h3>
+                <p>Hot: Rp 8.000 | Ice: Rp 9.000</p>
+            </div>
+            <div class="menu-item" data-category="minuman">
+                <img src="https://source.unsplash.com/featured/?black-coffee" alt="Kopi Hitam">
+                <h3>Kopi Hitam</h3>
+                <p>Hot: Rp 6.000 | Ice: Rp 7.000</p>
+            </div>
+            <div class="menu-item" data-category="minuman">
+                <img src="https://source.unsplash.com/featured/?ginger-coffee" alt="Kopi Jahe">
+                <h3>Kopi Jahe</h3>
+                <p>Hot: Rp 8.000 | Ice: Rp 9.000</p>
+            </div>
+            <div class="menu-item" data-category="minuman">
+                <img src="https://source.unsplash.com/featured/?milk-coffee" alt="Kopi Susu">
+                <h3>Kopi Susu</h3>
+                <p>Hot: Rp 10.000 | Ice: Rp 11.000</p>
+            </div>
+            <div class="menu-item" data-category="minuman">
+                <img src="https://source.unsplash.com/featured/?milk" alt="Susu">
+                <h3>Susu</h3>
+                <p>Hot: Rp 6.000 | Ice: Rp 7.000</p>
+            </div>
+            <div class="menu-item" data-category="minuman">
+                <img src="https://source.unsplash.com/featured/?ginger-milk" alt="Susu Jahe">
+                <h3>Susu Jahe</h3>
+                <p>Hot: Rp 10.000 | Ice: Rp 11.000</p>
+            </div>
+            <div class="menu-item" data-category="minuman">
+                <img src="https://source.unsplash.com/featured/?ginger" alt="Jahe">
+                <h3>Jahe</h3>
+                <p>Hot: Rp 6.000 | Ice: Rp 7.000</p>
+            </div>
+            <div class="menu-item" data-category="minuman">
+                <img src="https://source.unsplash.com/featured/?turmeric-drink" alt="Kunir Asem">
+                <h3>Kunir Asem</h3>
+                <p>Hot: Rp 7.000 | Ice: Rp 8.000</p>
+            </div>
+            <div class="menu-item" data-category="minuman">
+                <img src="https://source.unsplash.com/featured/?wedang-uwuh" alt="Wedang Uwuh">
+                <h3>Wedang Uwuh</h3>
+                <p>Hot: Rp 8.000 | Ice: Rp 9.000</p>
+            </div>
+            <div class="menu-item" data-category="minuman">
+                <img src="https://source.unsplash.com/featured/?tape" alt="Tape">
+                <h3>Tape</h3>
+                <p>Harga: Hubungi Kami</p>
+            </div>
+        </div>
+        
+        <div class="contact-info">
+            <h2>Hubungi Kami</h2>
+            <p><strong>Lokasi:</strong> Jl. Tugu Dandang, Area Sawah, Pendowoharjo, Kec. Sewon, Kabupaten Bantul, Daerah Istimewa Yogyakarta 55186</p>
+            <p><strong>Instagram:</strong> <a href="https://www.instagram.com/kedaicarang" target="_blank">@kedaicarang</a></p>
+            <p><strong>WhatsApp:</strong> <a href="https://wa.me/6285713199269" target="_blank">085713199269</a></p>
+        </div>
+    </div>
+    
+    <!-- Decorative bottom divider -->
+    <div class="decor-bottom"></div>
+
+    <footer>
+        <p>&copy; 2023 Kedai Carang. Dibuat dengan cinta.</p>
+    </footer>
+    
+    <script>
+        // Slider logic
+        let currentSlide = 0;
+        const slidesEl = document.getElementById('slides');
+        const indicators = document.querySelectorAll('.indicator');
+        const NUM_SLIDES = 3;
+
+        function showSlide(index) {
+            if (index >= NUM_SLIDES) index = 0;
+            if (index < 0) index = NUM_SLIDES - 1;
+            currentSlide = index;
+            // move slides container
+            slidesEl.style.transform = `translateX(-${currentSlide * (100/NUM_SLIDES)}%)`;
+            // update indicators
+            indicators.forEach((ind, i) => ind.classList.toggle('active', i === currentSlide));
+        }
+
+        function nextSlide() { showSlide(currentSlide + 1); }
+        function prevSlide() { showSlide(currentSlide - 1); }
+        function goToSlide(i) { showSlide(i); }
+
+        // wire buttons
+        document.getElementById('prevBtn').addEventListener('click', prevSlide);
+        document.getElementById('nextBtn').addEventListener('click', nextSlide);
+        indicators.forEach(ind => ind.addEventListener('click', () => goToSlide(Number(ind.getAttribute('data-index')))));
+
+        // auto slide
+        setInterval(() => { showSlide(currentSlide + 1); }, 5000);
+
+        // Search
+        const searchInput = document.getElementById('search');
+        const menuItems = document.querySelectorAll('.menu-item');
+        searchInput.addEventListener('input', function() {
+            const query = this.value.toLowerCase();
+            menuItems.forEach(item => {
+                const name = item.querySelector('h3').textContent.toLowerCase();
+                item.classList.toggle('hidden', !name.includes(query));
+            });
+        });
+
+        // Category filter
+        const categoryBtns = document.querySelectorAll('.category-btn');
+        categoryBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const category = this.getAttribute('data-category');
+                categoryBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                menuItems.forEach(item => {
+                    const itemCategory = item.getAttribute('data-category');
+                    if (category === 'all' || itemCategory === category) {
+                        item.classList.remove('hidden');
+                    } else {
+                        item.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // initialize
+        showSlide(0);
+    </script>
+</body>
+</html>
